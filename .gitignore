@@ -22,8 +22,3 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
-
-# i'm not vibecoding this darn site if you're wondering. please do not the website.
-# anyways I HATE THESE OH MY GOD
-*:Zone.Identifier
-# THEY ALWAYS END UP IN MY COMMITS AHHHH
