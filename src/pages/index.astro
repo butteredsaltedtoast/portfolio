@@ -1,9 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import {getCollection} from 'astro:content'
+const colors = ["var(--night)", "var(--lavender)", "var(--pink)", "var(--coral)", "var(--orange)"];
+const hero_bars = colors.slice(1).flatMap((item, i) => ( // i've been converted to indexing with i by school this is disastrous
+	[colors[i], `color-mix(in oklch, ${colors[i]} 67%, ${item})`, `color-mix(in oklch, ${colors[i]} 33%, ${item})`]
+));
+hero_bars.push(colors.at(-1)!);
+const bounds = [0, 14, 26, 37, 47, 56, 64, 71, 77, 83, 88, 93, 97, 100];
+const stops = hero_bars.map((color, i) => (
+	`${color} ${bounds[i]}% ${bounds[i + 1]}%`
+)).join(', ');
+const sky = `linear-gradient(${stops})`;
 const writeups = (await getCollection('writeups')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 ---
-<style>
+<style define:vars={{sky}}>
 	.hero {
 		image-rendering: pixelated;
 		width: 384px;
@@ -14,6 +24,7 @@ const writeups = (await getCollection('writeups')).sort((a, b) => b.data.pubDate
 		display: flex;
 		flex-direction: column;
 		min-height: 70svh;
+		background: var(--sky);
 	}
 	h1 {
 		margin-top: 1rem;
@@ -23,7 +34,7 @@ const writeups = (await getCollection('writeups')).sort((a, b) => b.data.pubDate
 </style>
 <BaseLayout title="toastfolio">
 	<header>
-		<img class="hero" src=/toast.png alt="currently 2d rotating toast-sun hero">
+		<img class="hero" src="/toast.png" alt="pixel art toast">
 		<h1>.butteredtoast</h1>
 		<p>hack clubbing it</p>
 	</header>

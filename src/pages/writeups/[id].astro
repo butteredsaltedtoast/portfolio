@@ -13,7 +13,9 @@ const {writeup} = Astro.props;
 const {Content} = await render(writeup);
 ---
 <BaseLayout title={writeup.data.title}>
-    <a href="/">home</a>
-    <h1>{writeup.data.title}</h1>
-    <Content />
+    <article>
+        <a href="/">home</a>
+        <h1>{writeup.data.title}</h1>
+        <Content />
+    </article>
 </BaseLayout>
