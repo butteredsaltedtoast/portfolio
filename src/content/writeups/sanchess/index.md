@@ -1,7 +1,6 @@
 ---
 title: 'Sanchess'
-description: 'Python eval injection via a chess app API to extract a flag using blind
-binary search.'
+description: 'Python eval injection via a chess app API to extract a flag using blind binary search.'
 pubDate: '2025-12-28'
 ctf: 'ASIS CTF Final 2025'
 category: 'web'

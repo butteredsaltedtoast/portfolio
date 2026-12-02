@@ -1,7 +1,6 @@
 ---
 title: 'Forger'
-description: 'Leaking a Flask secret key from git history to forge an admin session
-cookie.'
+description: 'Leaking a Flask secret key from git history to forge an admin session cookie.'
 pubDate: '2025-12-12'
 ctf: 'WinterCTF 2025'
 category: 'web'
