@@ -3,9 +3,27 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import {getCollection} from 'astro:content'
 const writeups = (await getCollection('writeups')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 ---
-
+<style>
+	.hero {
+		image-rendering: pixelated;
+		width: 384px;
+	}
+	header {
+		align-items: center;
+		justify-content: center;
+		display: flex;
+		flex-direction: column;
+		min-height: 70svh;
+	}
+	h1 {
+		margin-top: 1rem;
+		margin-bottom: 0.25rem;
+		font-size: 3.5rem;
+	}
+</style>
 <BaseLayout title="toastfolio">
 	<header>
+		<img class="hero" src=/toast.png alt="currently 2d rotating toast-sun hero">
 		<h1>.butteredtoast</h1>
 		<p>hack clubbing it</p>
 	</header>
