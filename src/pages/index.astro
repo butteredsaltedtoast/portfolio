@@ -1,98 +1,66 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro'
 import {getCollection} from 'astro:content'
 const writeups = (await getCollection('writeups')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>toastfolio</title>
-		<style>
-			body {
-				font-family: system-ui;
-				font-size: 1.125rem;
-				max-width: 65ch;
-				background-color: #0c0236;
-				color: #f5ebe3;
-				margin: auto;
-				line-height: 1.3;
-				padding: 2rem 1rem;
-			}
-			h2 {
-				margin-top: 3rem;
-				margin-bottom: 1rem;
-			}
-			h3 {
-				margin-top: 2rem;
-				margin-bottom: 1rem;
-			}
-			a {
-				color: #F9B54E;
-			}
-		</style>
-	</head>
-	<body>
-		<header>
-			<h1>.butteredtoast</h1>
-			<p>hack clubbing it</p>
-		</header>
-		<section>
-			<h2>projects</h2>
-			<article>
-				<h3>bunkai</h3>
-				<p>a chrome extension that breaks down japanese sentences with just a highlight and the click of a button!</p>
-				<p>great for beginners, and chock-full of helpful features like dictation, sentence translation, and individual word explanations.</p>
-			</article>
-			<article>
-				<h3>duel box</h3>
-				<p>a two player handheld i designed myself, complete with tic-tac-toe, isolation, and pong!</p>
-				<p>(also, my hack club fallen project)</p>
-			</article>
-			<article>
-				<h3>space pirates</h3>
-				<p>a 2d game made in godot with my team H.O.N.K. for 8bit jam where you peacefully collect asteroids to sell to your home planet!</p>
-				<p>deal with space pirates trying to steal from you, or become a pirate yourself and plunder those vacuum-dwellers!</p>
-				<p>the crt filter we designed ourselves for it won our game best innovation :DD</p>
-			</article>
-		</section>
-		<section>
-			<h2>hack club</h2>
-			<p>i do lots of ysws-related stuff!</p>
-			<p>i am a reviewer and helper for hack club terra, a 12 week track to a framework laptop or tablet, and an organizer for hack club cocoa's dc event, which is a beginner-oriented personal site workshop.</p>
-			<p>i'm also a locked-in hack club fallen participant! during fallen, i did upwards of 40 hours of hardware work on duel box!</p>
-		</section>
-		<section>
-			<h2>ctf writeups</h2>
-			<ul>
-				{writeups.map((post) => <li><a href={`/writeups/${post.id}/`}>{post.data.title}</a></li>)}
-			</ul>
-		</section>
-		<section>
-			<h2>about ME?!</h2>
-			<p>hello!! i'm .butteredtoast, or omar, and i'm interested in cybersecurity, web dev, and hardware!</p>
-			<p>i compete in ctfs with my school's club, tjcsc, where i give lectures and write challenges as an officer. (we're also the #6 team worldwide right now :o)</p>
-			<p>i am certifiably always hack clubbing it and trying to have as much fun as i can, in all that i do, with everyone around me.</p>
-			<p>thanks for reading!! &lt;3</p>
-		</section>
-		<footer>
-			<p><a id="email">email</a></p>
-			<p><a href="https://github.com/butteredsaltedtoast">github</a></p>
-			<p><a href="https://hackclub.enterprise.slack.com/team/U089QD751C4">hack club slack</a></p>
-		</footer>
-		<script>
-			// email stuff
-			const e = document.querySelector<HTMLAnchorElement>("#email");
-			const user = "butteredsaltedtoast";
-			const domain = "gmail.com";
-			if(e)
-			{
-				e.textContent = `${user}@${domain}`;
-				e.href = `mailto:${user}@${domain}`;
-			}
-		</script>
-	</body>
-</html>
+<BaseLayout title="toastfolio">
+	<header>
+		<h1>.butteredtoast</h1>
+		<p>hack clubbing it</p>
+	</header>
+	<section>
+		<h2>projects</h2>
+		<article>
+			<h3>bunkai</h3>
+			<p>a chrome extension that breaks down japanese sentences with just a highlight and the click of a button!</p>
+			<p>great for beginners, and chock-full of helpful features like dictation, sentence translation, and individual word explanations.</p>
+		</article>
+		<article>
+			<h3>duel box</h3>
+			<p>a two player handheld i designed myself, complete with tic-tac-toe, isolation, and pong!</p>
+			<p>(also, my hack club fallen project)</p>
+		</article>
+		<article>
+			<h3>space pirates</h3>
+			<p>a 2d game made in godot with my team H.O.N.K. for 8bit jam where you peacefully collect asteroids to sell to your home planet!</p>
+			<p>deal with space pirates trying to steal from you, or become a pirate yourself and plunder those vacuum-dwellers!</p>
+			<p>the crt filter we designed ourselves for it won our game best innovation :DD</p>
+		</article>
+	</section>
+	<section>
+		<h2>hack club</h2>
+		<p>i do lots of ysws-related stuff!</p>
+		<p>i am a reviewer and helper for hack club terra, a 12 week track to a framework laptop or tablet, and an organizer for hack club cocoa's dc event, which is a beginner-oriented personal site workshop.</p>
+		<p>i'm also a locked-in hack club fallen participant! during fallen, i did upwards of 40 hours of hardware work on duel box!</p>
+	</section>
+	<section>
+		<h2>ctf writeups</h2>
+		<ul>
+			{writeups.map((post) => <li><a href={`/writeups/${post.id}/`}>{post.data.title}</a></li>)}
+		</ul>
+	</section>
+	<section>
+		<h2>about ME?!</h2>
+		<p>hello!! i'm .butteredtoast, or omar, and i'm interested in cybersecurity, web dev, and hardware!</p>
+		<p>i compete in ctfs with my school's club, tjcsc, where i give lectures and write challenges as an officer. (we're also the #6 team worldwide right now :o)</p>
+		<p>i am certifiably always hack clubbing it and trying to have as much fun as i can, in all that i do, with everyone around me.</p>
+		<p>thanks for reading!! &lt;3</p>
+	</section>
+	<footer>
+		<p><a id="email">email</a></p>
+		<p><a href="https://github.com/butteredsaltedtoast">github</a></p>
+		<p><a href="https://hackclub.enterprise.slack.com/team/U089QD751C4">hack club slack</a></p>
+	</footer>
+	<script>
+		// email stuff
+		const e = document.querySelector<HTMLAnchorElement>("#email");
+		const user = "butteredsaltedtoast";
+		const domain = "gmail.com";
+		if(e)
+		{
+			e.textContent = `${user}@${domain}`;
+			e.href = `mailto:${user}@${domain}`;
+		}
+	</script>
+</BaseLayout>
